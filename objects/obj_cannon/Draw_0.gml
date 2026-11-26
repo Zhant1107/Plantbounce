@@ -9,7 +9,7 @@ if(!instance_exists(spr_ball)){
         var t = i*2;
         var dotx = x+vx*t;
         var doty = y +vy*t+0.5*grav*t*t;
-        if(collision_circle(dotx,doty,rad, obj_dirt, true, true) || collision_circle(dotx,doty,rad,obj_peg, true, true) || collision_circle(dotx,doty,rad, obj_trsh, true, true)){
+        if(collision_circle(dotx,doty,rad, obj_dirt, true, true) || collision_circle(dotx,doty,rad,obj_peg, true, true)){
            break;
         }
         draw_circle(dotx,doty,3,false);

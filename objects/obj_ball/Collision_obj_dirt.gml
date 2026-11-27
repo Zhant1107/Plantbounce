@@ -12,5 +12,5 @@ other.trash_hp--;
 if (other.trash_hp <= 0) {
     instance_destroy(other);
 } else {
-    other.image_blend = c_lime;
+    instance_destroy();
 }

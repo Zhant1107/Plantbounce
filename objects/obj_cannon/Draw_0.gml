@@ -1,8 +1,8 @@
 draw_self();
 var rad = sprite_get_width(spr_ball)/2;
 if(!instance_exists(spr_ball)){
-    var spd = 16;
-    var grav = 0.20;
+    var spd = 12;
+    var grav = 0.14;
      var vx = lengthdir_x(spd, image_angle);
     var vy = lengthdir_y(spd, image_angle);
     for(var i =1; i<= 20; i++){

@@ -3,7 +3,7 @@ if(mouse_check_button_pressed(mb_left) && !instance_exists(obj_ball)&& ammo > 0)
         ammo--;
         var _ball = instance_create_layer(x,y,"Instances",obj_ball);
     _ball.direction = image_angle;
-    _ball.speed = 16;
+    _ball.speed = 12;
 }
 var _plants=0;
 with(obj_dirt){

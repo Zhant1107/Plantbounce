@@ -12,11 +12,11 @@ if (mouse_check_button_pressed(mb_left)
     ammo -= 1;
     var _ball = instance_create_layer(x, y, "Instances", obj_ball);
     _ball.direction = image_angle;
-    _ball.speed = 14;
+    _ball.speed = 10;
     _ball.seed_type = _seed_type;
     if (_seed_type == 1) {
         _ball.sprite_index = spr_ball_nut;
-        _ball.gravity = 0.35;
+        _ball.gravity = 0.20;
     } else if (_seed_type == 2) {
         _ball.sprite_index = spr_ball_water;
     } else {

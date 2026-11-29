@@ -18,13 +18,31 @@ if (other.trash_hp > 0) {
         obj_plt_dnd
     );
     _plant.sprite_index = spr_plt_dnd;
-    _plant.x = other.x - sprite_get_width(_plant.sprite_index) * 0.5;
-    _plant.y = other.y
-        - sprite_get_height(other.sprite_index) * 0.5
-        - sprite_get_height(_plant.sprite_index);
+    var _plant_scale = 1.5;
+
+    if (seed_type == 1) {
+        _plant.image_blend = make_color_rgb(230, 190, 90);
+        _plant_scale = 1.8;
+    } else if (seed_type == 2) {
+        _plant.image_blend = make_color_rgb(110, 190, 255);
+        _plant_scale = 1.3;
+    } else {
+        _plant.image_blend = c_lime;
+    }
+    _plant.image_xscale = _plant_scale;
+    _plant.image_yscale = _plant_scale;
+
+    var _dirt_top = other.y
+        - sprite_get_height(other.sprite_index)
+        * abs(other.image_yscale) * 0.5;
+    _plant.x = other.x
+        - sprite_get_width(_plant.sprite_index) * _plant_scale * 0.5;
+    _plant.y = _dirt_top
+        - sprite_get_height(_plant.sprite_index) * _plant_scale
+        + 8;
     obj_cannon.ammo += 1;
-    var dir = point_direction(other.x, other.y, x, y);
-    direction = dir;
+    var _dir = point_direction(other.x, other.y, x, y);
+    direction = _dir;
     speed = max(speed * 0.75, 6);
 } else if (other.state == 2) {
     var dir = point_direction(other.x, other.y, x, y);

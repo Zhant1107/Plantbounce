@@ -18,6 +18,10 @@ if (other.trash_hp > 0) {
         obj_plt_dnd
     );
     _plant.sprite_index = spr_plt_dnd;
+    _plant.x = other.x - sprite_get_width(_plant.sprite_index) * 0.5;
+    _plant.y = other.y
+        - sprite_get_height(other.sprite_index) * 0.5
+        - sprite_get_height(_plant.sprite_index);
     obj_cannon.ammo += 1;
     var dir = point_direction(other.x, other.y, x, y);
     direction = dir;

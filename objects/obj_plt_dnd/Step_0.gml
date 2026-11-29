@@ -1,3 +1,2 @@
-if (!place_free(x, y)) {
-    y -= 1;
-}
+// The collision event sets the plant's size and position.
+// Do not move or rescale it here.

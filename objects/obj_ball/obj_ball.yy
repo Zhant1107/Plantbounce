@@ -38,8 +38,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_ball",
-    "path":"sprites/spr_ball/spr_ball.yy",
+    "name":"spr_ball_dnd",
+    "path":"sprites/spr_ball_dnd/spr_ball_dnd.yy",
   },
   "spriteMaskId":null,
   "visible":true,

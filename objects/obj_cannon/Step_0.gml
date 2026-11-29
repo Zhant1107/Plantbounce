@@ -1,14 +1,30 @@
-image_angle = point_direction(x, y, mouse_x, mouse_y);
-
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
     && ammo > 0) {
+    var _seed_type = 0;
+    if (seed_cursor <= array_length(seed_queue)) {
+        _seed_type = seed_queue[seed_cursor];
+        seed_cursor += 1;
+    }
     ammo -= 1;
-    var ball = instance_create_layer(x, y, "Instances", obj_ball);
-    ball.direction = image_angle;
-    ball.speed = 16;
-}
+    var _ball = instance_create_layer(x, y, "Instances", obj_ball);
+    _ball.direction = image_angle;
+    _ball.speed = 16;
+    _ball.seed_type = _seed_type;
+        switch (_seed_type) {
+        case 1:
+            _ball.sprite_index = spr_ball_nut;
+            break;
 
+        case 2:
+            _ball.sprite_index = spr_ball_water;
+            break;
+
+        default:
+            _ball.sprite_index = spr_ball_dnd;
+            break;
+    }
+}
 var total = instance_number(obj_dirt);
 var grown = 0;
 var dirty = 0;

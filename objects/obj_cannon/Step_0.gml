@@ -2,6 +2,8 @@ image_angle = point_direction(x, y, mouse_x, mouse_y);
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
     && ammo > 0) {
+    _ball.seed_type = _seed_type;
+_ball.gravity = (_seed_type == 1) ? 0.35 : 0.18;
 var _seed_type = seed_queue[seed_cursor];
 
 seed_cursor += 1;
@@ -11,15 +13,11 @@ if (seed_cursor >= array_length(seed_queue)) {
     ammo -= 1;
     var _ball = instance_create_layer(x, y, "Instances", obj_ball);
     _ball.direction = image_angle;
-    _ball.speed = 16;
+    _ball.speed = 14;
     _ball.seed_type = _seed_type;
         switch (_seed_type) {
         case 1:
             _ball.sprite_index = spr_ball_nut;
-            break;
-
-        case 2:
-            _ball.sprite_index = spr_ball_water;
             break;
 
         default:

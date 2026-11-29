@@ -1,11 +1,12 @@
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
     && ammo > 0) {
-    var _seed_type = 0;
-    if (seed_cursor <= array_length(seed_queue)) {
-        _seed_type = seed_queue[seed_cursor];
-        seed_cursor += 1;
-    }
+var _seed_type = seed_queue[seed_cursor];
+
+seed_cursor += 1;
+if (seed_cursor >= array_length(seed_queue)) {
+    seed_cursor = 0;
+}
     ammo -= 1;
     var _ball = instance_create_layer(x, y, "Instances", obj_ball);
     _ball.direction = image_angle;

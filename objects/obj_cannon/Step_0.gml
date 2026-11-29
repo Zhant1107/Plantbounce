@@ -17,8 +17,6 @@ if (mouse_check_button_pressed(mb_left)
     if (_seed_type == 1) {
         _ball.sprite_index = spr_ball_nut;
         _ball.gravity = 0.20;
-    } else if (_seed_type == 2) {
-        _ball.sprite_index = spr_ball_water;
     } else {
         _ball.sprite_index = spr_ball_dnd;
     }

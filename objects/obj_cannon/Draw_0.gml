@@ -8,7 +8,7 @@ if (!instance_exists(obj_ball)) {
     var _shot_speed = 10;
     var _gravity = 0.16;
     if (_next_seed == 1) {
-        _gravity = 0.25;
+        _gravity = 0.20;
     }
     var _vx = lengthdir_x(_shot_speed, image_angle);
     var _vy = lengthdir_y(_shot_speed, image_angle);

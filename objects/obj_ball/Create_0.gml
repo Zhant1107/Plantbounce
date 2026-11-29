@@ -1,4 +1,4 @@
-gravity = 0.18;
+gravity = 0.20;
 nut_weight = 0.30;
 gravity_direction = 270;
 bounces = 0;

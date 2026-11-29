@@ -1,45 +1,25 @@
 image_angle = point_direction(x, y, mouse_x, mouse_y);
+var _seed_type = 0;
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
     && ammo > 0) {
-    _ball.seed_type = _seed_type;
-_ball.gravity = (_seed_type == 1) ? 0.35 : 0.18;
-var _seed_type = seed_queue[seed_cursor];
-
-seed_cursor += 1;
-if (seed_cursor >= array_length(seed_queue)) {
-    seed_cursor = 0;
-}
+    var _queue_length = array_length(seed_queue);
+    if (_queue_length > 0) {
+        seed_cursor = clamp(seed_cursor, 0, _queue_length - 1);
+        _seed_type = seed_queue[seed_cursor];
+        seed_cursor = (seed_cursor + 1) mod _queue_length;
+    }
     ammo -= 1;
     var _ball = instance_create_layer(x, y, "Instances", obj_ball);
     _ball.direction = image_angle;
     _ball.speed = 14;
     _ball.seed_type = _seed_type;
-        switch (_seed_type) {
-        case 1:
-            _ball.sprite_index = spr_ball_nut;
-            break;
-
-        default:
-            _ball.sprite_index = spr_ball_dnd;
-            break;
+    if (_seed_type == 1) {
+        _ball.sprite_index = spr_ball_nut;
+        _ball.gravity = 0.35;
+    } else if (_seed_type == 2) {
+        _ball.sprite_index = spr_ball_water;
+    } else {
+        _ball.sprite_index = spr_ball_dnd;
     }
-}
-var total = instance_number(obj_dirt);
-var grown = 0;
-var dirty = 0;
-
-with (obj_dirt) {
-    if (state == 2) grown += 1;
-    if (trash_hp > 0) dirty += 1;
-}
-
-if (total > 0 && grown == total && !instance_exists(obj_ball)) {
-    show_message("You restored the habitat!");
-    room_restart();
-}
-
-if (ammo <= 0 && !instance_exists(obj_ball) && (dirty > 0 || grown < total)) {
-    show_message("Out of shots! Try again.");
-    room_restart();
 }

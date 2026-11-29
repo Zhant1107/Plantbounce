@@ -30,11 +30,9 @@ for (var _i = seed_cursor;
      _i < _queue_length && _shown < 5;
      _i += 1) {
     var _type = seed_queue[_i];
-    var _color = c_maroon;
+    var _color = c_lime;
     if (_type == 1) {
-        _color = c_blue;
-    } else if (_type == 2) {
-        _color = c_lime;
+        _color = c_maroon;
     }
     var _x = 35 + _shown * 32;
     draw_set_color(_color);

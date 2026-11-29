@@ -1,3 +1,4 @@
+image_angle = point_direction(x, y, mouse_x, mouse_y);
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
     && ammo > 0) {

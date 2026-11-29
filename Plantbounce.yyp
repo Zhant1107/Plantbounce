@@ -27,9 +27,13 @@
     {"id":{"name":"obj_ball","path":"objects/obj_ball/obj_ball.yy",},},
     {"id":{"name":"obj_cannon","path":"objects/obj_cannon/obj_cannon.yy",},},
     {"id":{"name":"obj_dirt","path":"objects/obj_dirt/obj_dirt.yy",},},
+    {"id":{"name":"obj_map_ui","path":"objects/obj_map_ui/obj_map_ui.yy",},},
     {"id":{"name":"obj_peg","path":"objects/obj_peg/obj_peg.yy",},},
     {"id":{"name":"obj_plt_dnd","path":"objects/obj_plt_dnd/obj_plt_dnd.yy",},},
+    {"id":{"name":"obj_title_ui","path":"objects/obj_title_ui/obj_title_ui.yy",},},
     {"id":{"name":"obj_trsh","path":"objects/obj_trsh/obj_trsh.yy",},},
+    {"id":{"name":"rm_map","path":"rooms/rm_map/rm_map.yy",},},
+    {"id":{"name":"rm_title","path":"rooms/rm_title/rm_title.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"spe_peg","path":"sprites/spe_peg/spe_peg.yy",},},
     {"id":{"name":"spr_ball_dnd","path":"sprites/spr_ball_dnd/spr_ball_dnd.yy",},},
@@ -45,6 +49,8 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"roomId":{"name":"rm_title","path":"rooms/rm_title/rm_title.yy",},},
+    {"roomId":{"name":"rm_map","path":"rooms/rm_map/rm_map.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

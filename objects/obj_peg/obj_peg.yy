@@ -30,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spe_peg",
-    "path":"sprites/spe_peg/spe_peg.yy",
+    "name":"spr_peg",
+    "path":"sprites/spr_peg/spr_peg.yy",
   },
   "spriteMaskId":null,
   "visible":true,

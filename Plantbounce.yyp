@@ -20,7 +20,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.1.0.27",
   },
   "name":"Plantbounce",
   "resources":[
@@ -35,10 +35,12 @@
     {"id":{"name":"rm_map","path":"rooms/rm_map/rm_map.yy",},},
     {"id":{"name":"rm_title","path":"rooms/rm_title/rm_title.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
-    {"id":{"name":"spe_peg","path":"sprites/spe_peg/spe_peg.yy",},},
+    {"id":{"name":"Room2","path":"rooms/Room2/Room2.yy",},},
     {"id":{"name":"spr_ball_dnd","path":"sprites/spr_ball_dnd/spr_ball_dnd.yy",},},
     {"id":{"name":"spr_ball_nut","path":"sprites/spr_ball_nut/spr_ball_nut.yy",},},
+    {"id":{"name":"spr_break_peg","path":"sprites/spr_break_peg/spr_break_peg.yy",},},
     {"id":{"name":"spr_cannon","path":"sprites/spr_cannon/spr_cannon.yy",},},
+    {"id":{"name":"spr_peg","path":"sprites/spr_peg/spr_peg.yy",},},
     {"id":{"name":"spr_plt_dnd","path":"sprites/spr_plt_dnd/spr_plt_dnd.yy",},},
     {"id":{"name":"spr_trsh","path":"sprites/spr_trsh/spr_trsh.yy",},},
     {"id":{"name":"Sprite4","path":"sprites/Sprite4/Sprite4.yy",},},
@@ -53,6 +55,7 @@
     {"roomId":{"name":"rm_title","path":"rooms/rm_title/rm_title.yy",},},
     {"roomId":{"name":"rm_map","path":"rooms/rm_map/rm_map.yy",},},
     {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"roomId":{"name":"Room2","path":"rooms/Room2/Room2.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

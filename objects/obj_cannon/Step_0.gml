@@ -1,16 +1,23 @@
-image_angle = point_direction(x,y,mouse_x,mouse_y);
-if(mouse_check_button_pressed(mb_left) && !instance_exists(obj_ball)&& ammo > 0){
-        ammo--;
-        var _ball = instance_create_layer(x,y,"Instances",obj_ball);
+image_angle = point_direction(x, y, mouse_x, mouse_y);
+var _seed_type = 0;
+if (mouse_check_button_pressed(mb_left)
+    && !instance_exists(obj_ball)
+    && ammo > 0) {
+    var _queue_length = array_length(seed_queue);
+    if (_queue_length > 0) {
+        seed_cursor = clamp(seed_cursor, 0, _queue_length - 1);
+        _seed_type = seed_queue[seed_cursor];
+        seed_cursor = (seed_cursor + 1) mod _queue_length;
+    }
+    ammo -= 1;
+    var _ball = instance_create_layer(x, y, "Instances", obj_ball);
     _ball.direction = image_angle;
-    _ball.speed = 12;
+    _ball.speed = 10;
+    _ball.seed_type = _seed_type;
+    if (_seed_type == 1) {
+        _ball.sprite_index = spr_ball_nut;
+        _ball.gravity = 0.20;
+    } else {
+        _ball.sprite_index = spr_ball_dnd;
+    }
 }
-var _plants=0;
-with(obj_dirt){
-    if(state == 2)
-        _plants++;
-}
-if(_plants == instance_number(obj_dirt) && !instance_exists(obj_ball))
-    room_restart();
-if(_plants < instance_number(obj_dirt) && !instance_exists(obj_ball) && ammo <= 0)
-    room_restart();

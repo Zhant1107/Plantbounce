@@ -1,11 +1,8 @@
-var _bounce_dir = point_direction(other.x,other.y, x,y);
-direction = _bounce_dir;
-speed = max(speed*0.9,8);
-x+=lengthdir_x(6,_bounce_dir);
-y+=lengthdir_y(6,_bounce_dir);
-bounces+=1;
-if(bounces % 5 == 0){
-    obj_cannon.ammo++;
-    bounces /= 5;
-}
+var dir = point_direction(other.x, other.y, x, y);
+direction = dir;
+speed = max(speed * 0.88, 7);
+x += lengthdir_x(8, dir);
+y += lengthdir_y(8, dir);
 other.image_blend = c_aqua;
+other.image_xscale = 1.15;
+other.image_yscale = 1.15;

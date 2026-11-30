@@ -1,17 +1,28 @@
 draw_self();
-var rad = sprite_get_width(spr_ball)/2;
-if(!instance_exists(spr_ball)){
-    var spd = 12;
-    var grav = 0.14;
-     var vx = lengthdir_x(spd, image_angle);
-    var vy = lengthdir_y(spd, image_angle);
-    for(var i =1; i<= 20; i++){
-        var t = i*2;
-        var dotx = x+vx*t;
-        var doty = y +vy*t+0.5*grav*t*t;
-        if(collision_circle(dotx,doty,rad, obj_dirt, true, true) || collision_circle(dotx,doty,rad,obj_peg, true, true)){
-           break;
+if (!instance_exists(obj_ball)) {
+    var _queue_length = array_length(seed_queue);
+    var _next_seed = 0;
+    if (_queue_length > 0) {
+        _next_seed = seed_queue[seed_cursor mod _queue_length];
+    }
+    var _shot_speed = 10;
+    var _gravity = 0.16;
+    if (_next_seed == 1) {
+        _gravity = 0.20;
+    }
+    var _vx = lengthdir_x(_shot_speed, image_angle);
+    var _vy = lengthdir_y(_shot_speed, image_angle);
+    draw_set_color(c_white);
+    for (var _i = 1; _i <= 120; _i++) {
+        var _time = _i * 0.5;
+        var _dotx = x + _vx * _time;
+        var _doty = y + _vy * _time
+            + 0.5 * _gravity * _time * _time;
+
+        if (collision_circle(_dotx, _doty, 8, obj_dirt, true, true)
+            || collision_circle(_dotx, _doty, 8, obj_peg, true, true)) {
+            break;
         }
-        draw_circle(dotx,doty,3,false);
+        draw_circle(_dotx, _doty, 3, false);
     }
 }

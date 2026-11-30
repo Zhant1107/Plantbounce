@@ -32,14 +32,14 @@ if (other.trash_hp > 0) {
     _plant.image_xscale = _plant_scale;
     _plant.image_yscale = _plant_scale;
 
-    var _dirt_top = other.y-20;
-        - sprite_get_height(other.sprite_index)
-        * abs(other.image_yscale) * 0.5
-    _plant.x = other.x;
-        - sprite_get_width(_plant.sprite_index) * _plant_scale * 0.5;
-    _plant.y = _dirt_top
-        - sprite_get_height(_plant.sprite_index) * _plant_scale
-        + 8;
+    var _dirt_top = other.y
+    - sprite_get_height(other.sprite_index)
+    * abs(other.image_yscale) * 0.5;
+_plant.x = other.x
+    - sprite_get_width(_plant.sprite_index) * _plant_scale * 0.5;
+_plant.y = _dirt_top +25
+    - sprite_get_height(_plant.sprite_index) * _plant_scale
+    + 8;
     obj_cannon.ammo += 1;
     var _dir = point_direction(other.x, other.y, x, y);
     direction = _dir;

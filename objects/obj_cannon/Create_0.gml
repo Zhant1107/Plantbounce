@@ -6,4 +6,9 @@ result_delay = 0;
 game_set_speed(60, gamespeed_fps);
 seed_queue = [0, 1,0,1,0,1,0,1,0,1,0,1];
 seed_cursor = 0;
-score = 0
+scores = 0;
+if (!variable_global_exists("money")) {
+    global.money = 0;
+}
+
+level_rewarded = false;

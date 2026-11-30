@@ -1,4 +1,6 @@
 draw_self();
+draw_set_color(c_white);
+draw_text(20, 125, "Score: " + string(scores));
 if (!instance_exists(obj_ball)) {
     var _queue_length = array_length(seed_queue);
     var _next_seed = 0;

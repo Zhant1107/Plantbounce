@@ -2,7 +2,7 @@ image_angle = point_direction(x, y, mouse_x, mouse_y);
 var _seed_type = 0;
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
-    && ammo > 0) {
+    && ammo > 0 && !game_over) {
     var _queue_length = array_length(seed_queue);
     if (_queue_length > 0) {
         seed_cursor = clamp(seed_cursor, 0, _queue_length - 1);
@@ -20,4 +20,7 @@ if (mouse_check_button_pressed(mb_left)
     } else {
         _ball.sprite_index = spr_ball_dnd;
     }
+}
+if (ammo <= 0 && !instance_exists(obj_ball)) {
+    game_over = true;
 }

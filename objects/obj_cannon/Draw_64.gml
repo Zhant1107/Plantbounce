@@ -22,10 +22,6 @@ if (_queue_length > 0) {
         _current_name = "Nut";
         _current_color = make_color_rgb(230, 190, 90);
         _hover_description = "Heavy seed: drops faster.";
-    } else if (_current_seed == 2) {
-        _current_name = "Water";
-        _current_color = make_color_rgb(110, 190, 255);
-        _hover_description = "Light seed: falls more slowly.";
     }
     draw_set_color(_current_color);
     draw_rectangle(20, 180, 90, 250, false);
@@ -47,10 +43,6 @@ if (_queue_length > 0) {
             _card_name = "Nut";
             _card_color = make_color_rgb(230, 190, 90);
             _card_description = "Heavy seed: drops faster.";
-        } else if (_card_type == 2) {
-            _card_name = "Water";
-            _card_color = make_color_rgb(110, 190, 255);
-            _card_description = "Light seed: falls more slowly.";
         }
         draw_set_color(_card_color);
         draw_rectangle(24, _card_y, 58, _card_y + 34, false);

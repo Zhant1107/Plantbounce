@@ -1,4 +1,4 @@
 draw_self();
 
 if (trash_hp > 0)
-    draw_sprite(spr_trsh, 0, x, y);
+    draw_sprite(spr_trsh, 0, x, y-20);

@@ -37,7 +37,7 @@ if (other.trash_hp > 0) {
     * abs(other.image_yscale) * 0.5;
 _plant.x = other.x
     - sprite_get_width(_plant.sprite_index) * _plant_scale * 0.5;
-_plant.y = _dirt_top +25
+_plant.y = _dirt_top + 35
     - sprite_get_height(_plant.sprite_index) * _plant_scale
     + 8;
     obj_cannon.ammo += 1;

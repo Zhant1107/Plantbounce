@@ -28,6 +28,7 @@
     {"id":{"name":"obj_cannon","path":"objects/obj_cannon/obj_cannon.yy",},},
     {"id":{"name":"obj_dirt","path":"objects/obj_dirt/obj_dirt.yy",},},
     {"id":{"name":"obj_map_ui","path":"objects/obj_map_ui/obj_map_ui.yy",},},
+    {"id":{"name":"obj_peg_break","path":"objects/obj_peg_break/obj_peg_break.yy",},},
     {"id":{"name":"obj_peg","path":"objects/obj_peg/obj_peg.yy",},},
     {"id":{"name":"obj_plt_dnd","path":"objects/obj_plt_dnd/obj_plt_dnd.yy",},},
     {"id":{"name":"obj_title_ui","path":"objects/obj_title_ui/obj_title_ui.yy",},},

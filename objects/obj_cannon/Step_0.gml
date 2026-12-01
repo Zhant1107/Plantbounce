@@ -9,7 +9,7 @@ if (mouse_check_button_pressed(mb_left)
     var _queue_length = array_length(seed_queue);
     if (_queue_length > 0) {
         seed_cursor = clamp(seed_cursor, 0, _queue_length - 1);
-        _seed_type = seed_queue[seed_cursor];
+        var _seed_type = seed_queue[seed_cursor];
         seed_cursor = (seed_cursor + 1) mod _queue_length;
     }
     ammo -= 1;

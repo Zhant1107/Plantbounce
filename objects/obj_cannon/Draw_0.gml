@@ -28,3 +28,17 @@ if (!instance_exists(obj_ball)) {
         draw_circle(_dotx, _doty, 3, false);
     }
 }
+draw_text(20, 115, "Score: " + string(scores));
+draw_text(20, 130, "Money: " + string(global.money));
+
+if (game_over) {
+    var _cx = display_get_gui_width() * 0.5;
+    var _cy = display_get_gui_height() * 0.5;
+
+    draw_set_color(c_red);
+    draw_text(_cx - 70, _cy, "OUT OF SHOTS");
+
+    draw_set_color(c_white);
+    draw_text(_cx - 110, _cy + 35,
+        "Click to return to the map");
+}

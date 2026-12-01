@@ -4,11 +4,15 @@ if (other.trash_hp > 0) {
     other.state = 1;
     other.image_blend = c_lime;
     obj_cannon.cleared += 1;
-    var dir = point_direction(other.x, other.y, x, y);
-    direction = dir;
-    speed = max(speed * 0.75, 6);
-    x += lengthdir_x(8, dir);
-    y += lengthdir_y(8, dir);
+    var _dir = point_direction(other.x, other.y, x, y);
+
+repeat (16) {
+    if (!place_meeting(x, y, other)) {
+        break;
+    }
+    x += lengthdir_x(1, _dir);
+    y += lengthdir_y(1, _dir);
+}
 } else if (other.state == 1) {
     obj_cannon.scores +=20;
     other.state = 2;
@@ -40,14 +44,22 @@ _plant.x = other.x
 _plant.y = _dirt_top + 35
     - sprite_get_height(_plant.sprite_index) * _plant_scale
     + 8;
-    obj_cannon.ammo += 1;
     var _dir = point_direction(other.x, other.y, x, y);
-    direction = _dir;
-    speed = max(speed * 0.75, 6);
+repeat (16) {
+    if (!place_meeting(x, y, other)) {
+        break;
+    }
+    x += lengthdir_x(1, _dir);
+    y += lengthdir_y(1, _dir);
+}
 } else if (other.state == 2) {
-    var dir = point_direction(other.x, other.y, x, y);
-    direction = dir;
-    speed = max(speed * 0.55, 4);
-    x += lengthdir_x(8, dir);
-    y += lengthdir_y(8, dir);
+    var _dir = point_direction(other.x, other.y, x, y);
+
+repeat (16) {
+    if (!place_meeting(x, y, other)) {
+        break;
+    }
+    x += lengthdir_x(1, _dir);
+    y += lengthdir_y(1, _dir);
+}
 }

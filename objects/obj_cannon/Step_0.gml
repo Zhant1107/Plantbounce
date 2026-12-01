@@ -1,5 +1,8 @@
-image_angle = point_direction(x, y, mouse_x, mouse_y);
-var _seed_type = 0;
+image_angle = clamp(
+    point_direction(x, y, mouse_x, mouse_y),
+    200,
+    340
+);
 if (mouse_check_button_pressed(mb_left)
     && !instance_exists(obj_ball)
     && ammo > 0 && !game_over) {
@@ -21,6 +24,15 @@ if (mouse_check_button_pressed(mb_left)
         _ball.sprite_index = spr_ball_dnd;
     }
 }
-if (ammo <= 0 && !instance_exists(obj_ball)) {
+if (ammo <= 0
+    && !instance_exists(obj_ball)
+    && !level_rewarded) {
     game_over = true;
+    var _money_earned = floor(scores / 10);
+    global.money += _money_earned;
+    level_rewarded = true;
+}
+if (game_over
+    && mouse_check_button_pressed(mb_left)) {
+    room_goto(rm_map);
 }

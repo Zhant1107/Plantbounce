@@ -21,11 +21,11 @@ if (mouse_check_button_pressed(mb_left)
     _ball.seed_type = _seed_type;
    if (_seed_type == 1) {
     _ball.sprite_index = spr_ball_nut;
-    _ball.gravity = 0.20;
+    _ball.gravity = 0.10;
     _ball.spin_speed = 1; 
 } else {
     _ball.sprite_index = spr_ball_dnd;
-    _ball.gravity = 0.16;
+    _ball.gravity = 0.02;
     _ball.spin_speed = 1;
 }
 

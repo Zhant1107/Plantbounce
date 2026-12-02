@@ -1,7 +1,9 @@
+age += 1;
+
 if (seed_type == 0) {
-    image_angle += spin_speed;
+    image_angle = sin(age * 2) * 20;
 } else if (seed_type == 1 && vspeed > 0) {
-    image_angle += spin_speed;
+    image_angle += 3;
 }
 if(x <= 256 || x >= room_width - 16){
     hspeed =-hspeed * 0.85;

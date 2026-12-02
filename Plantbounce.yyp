@@ -43,6 +43,7 @@
     {"id":{"name":"spr_cannon","path":"sprites/spr_cannon/spr_cannon.yy",},},
     {"id":{"name":"spr_peg","path":"sprites/spr_peg/spr_peg.yy",},},
     {"id":{"name":"spr_plt_dnd","path":"sprites/spr_plt_dnd/spr_plt_dnd.yy",},},
+    {"id":{"name":"spr_plt_nut","path":"sprites/spr_plt_nut/spr_plt_nut.yy",},},
     {"id":{"name":"spr_trsh","path":"sprites/spr_trsh/spr_trsh.yy",},},
     {"id":{"name":"Sprite4","path":"sprites/Sprite4/Sprite4.yy",},},
     {"id":{"name":"spt_dirt","path":"sprites/spt_dirt/spt_dirt.yy",},},

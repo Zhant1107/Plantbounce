@@ -19,16 +19,17 @@ if (mouse_check_button_pressed(mb_left)
     _ball.direction = image_angle;
     _ball.speed = 10;
     _ball.seed_type = _seed_type;
-    if (_seed_type == 1) {
-        _ball.sprite_index = spr_ball_nut;
-        _ball.gravity = 0.20;
-        _ball.image_angle -= hspeed * 1.5;
-        
-    } else {
-        _ball.image_angle = sin(current_time * 0.10) * 20;
-        _ball.sprite_index = spr_ball_dnd;
-        _ball.gravity = 0.16;
-    }
+   if (_seed_type == 1) {
+    _ball.sprite_index = spr_ball_nut;
+    _ball.gravity = 0.20;
+    _ball.spin_speed = 1; 
+} else {
+    _ball.sprite_index = spr_ball_dnd;
+    _ball.gravity = 0.16;
+    _ball.spin_speed = 1;
+}
+
+_ball.image_angle = 0;
 }
 if (ammo <= 0
     && !instance_exists(obj_ball)

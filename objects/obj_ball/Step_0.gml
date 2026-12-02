@@ -1,3 +1,8 @@
+if (seed_type == 0) {
+    image_angle += spin_speed;
+} else if (seed_type == 1 && vspeed > 0) {
+    image_angle += spin_speed;
+}
 if(x <= 256 || x >= room_width - 16){
     hspeed =-hspeed * 0.85;
     x = clamp(x,17,room_width - 17);

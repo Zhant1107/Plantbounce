@@ -31,6 +31,7 @@
     {"id":{"name":"obj_peg_break","path":"objects/obj_peg_break/obj_peg_break.yy",},},
     {"id":{"name":"obj_peg","path":"objects/obj_peg/obj_peg.yy",},},
     {"id":{"name":"obj_plt_dnd","path":"objects/obj_plt_dnd/obj_plt_dnd.yy",},},
+    {"id":{"name":"obj_plt_nut","path":"objects/obj_plt_nut/obj_plt_nut.yy",},},
     {"id":{"name":"obj_title_ui","path":"objects/obj_title_ui/obj_title_ui.yy",},},
     {"id":{"name":"obj_trsh","path":"objects/obj_trsh/obj_trsh.yy",},},
     {"id":{"name":"rm_lv_1","path":"rooms/rm_lv_1/rm_lv_1.yy",},},

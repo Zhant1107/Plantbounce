@@ -8,7 +8,7 @@ if (!instance_exists(obj_ball)) {
         _next_seed = seed_queue[seed_cursor mod _queue_length];
     }
     var _shot_speed = 10;
-    var _gravity = 0.16;
+    var _gravity = 0.10;
     if (_next_seed == 1) {
         _gravity = 0.20;
     }

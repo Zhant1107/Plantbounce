@@ -1,7 +1,7 @@
 age += 1;
 
 if (seed_type == 0) {
-    image_angle = sin(age * 2) * 20;
+    image_angle = sin(age) * 5;
 } else if (seed_type == 1 && vspeed > 0) {
     image_angle += 3;
 }

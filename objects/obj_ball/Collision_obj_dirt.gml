@@ -1,42 +1,54 @@
+var _overlap_x = min(bbox_right, other.bbox_right)
+    - max(bbox_left, other.bbox_left);
+var _overlap_y = min(bbox_bottom, other.bbox_bottom)
+    - max(bbox_top, other.bbox_top);
+
+if (_overlap_x < _overlap_y) {
+    var _nx = sign(x - other.x);
+    if (_nx == 0) _nx = sign(xprevious - other.x);
+    if (_nx == 0) _nx = 1;
+
+    if (hspeed * _nx < 0) {
+        hspeed = -hspeed * 0.8;
+    }
+
+    x += _nx * (_overlap_x + 1);
+} else {
+    var _ny = sign(y - other.y);
+    if (_ny == 0) _ny = sign(yprevious - other.y);
+    if (_ny == 0) _ny = -1;
+
+    if (vspeed * _ny < 0) {
+        vspeed = -vspeed * 0.8;
+    }
+
+    y += _ny * (_overlap_y + 1);
+}
 if (other.trash_hp > 0) {
     other.trash_hp = 0;
-    obj_cannon.scores +=10;
+    obj_cannon.scores += 10;
     other.state = 1;
     other.image_blend = c_lime;
     obj_cannon.cleared += 1;
-    var _dir = point_direction(other.x, other.y, x, y);
-
-repeat (16) {
-    if (!place_meeting(x, y, other)) {
-        break;
-    }
-    x += lengthdir_x(1, _dir);
-    y += lengthdir_y(1, _dir);
-}
 } else if (other.state == 1) {
-    obj_cannon.scores +=20;
+    obj_cannon.scores += 20;
     other.state = 2;
     other.image_blend = c_green;
+
     var _plant;
 
-if (seed_type == 1) {
-    _plant = instance_create_layer( other.x, other.y, "Instances", obj_plt_nut );
-    _plant.sprite_index = spr_plt_nut;
-} else {
-    _plant = instance_create_layer( other.x, other.y, "Instances", obj_plt_dnd );
-    _plant.sprite_index = spr_plt_dnd;
-}
-var _plant_scale = 1.5;
-_plant.image_xscale = _plant_scale;
-_plant.image_yscale = _plant_scale;
-} else if (other.state == 2) {
-    var _dir = point_direction(other.x, other.y, x, y);
-
-repeat (16) {
-    if (!place_meeting(x, y, other)) {
-        break;
+    if (seed_type == 1) {
+        _plant = instance_create_layer(
+            other.x, other.y, "Instances", obj_plt_nut
+        );
+        _plant.sprite_index = spr_plt_nut;
+    } else {
+        _plant = instance_create_layer(
+            other.x, other.y, "Instances", obj_plt_dnd
+        );
+        _plant.sprite_index = spr_plt_dnd;
     }
-    x += lengthdir_x(1, _dir);
-    y += lengthdir_y(1, _dir);
-}
+
+    _plant.image_xscale = 1.5;
+    _plant.image_yscale = 1.5;
 }

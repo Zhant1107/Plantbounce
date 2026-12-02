@@ -17,15 +17,15 @@ if (mouse_check_button_pressed(mb_left)
     ammo -= 1;
     var _ball = instance_create_layer(x, y, "Instances", obj_ball);
     _ball.direction = image_angle;
-    _ball.speed = 10;
+    _ball.speed = 1;
     _ball.seed_type = _seed_type;
    if (_seed_type == 1) {
     _ball.sprite_index = spr_ball_nut;
-    _ball.gravity = 0.10;
+    _ball.gravity = 0.006;
     _ball.spin_speed = 1; 
 } else {
     _ball.sprite_index = spr_ball_dnd;
-    _ball.gravity = 0.02;
+    _ball.gravity = 0.0006;
     _ball.spin_speed = 1;
 }
 

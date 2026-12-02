@@ -22,7 +22,10 @@ if (mouse_check_button_pressed(mb_left)
     if (_seed_type == 1) {
         _ball.sprite_index = spr_ball_nut;
         _ball.gravity = 0.20;
+        _ball.image_angle -= hspeed * 1.5;
+        
     } else {
+        _ball.image_angle = sin(current_time * 0.10) * 20;
         _ball.sprite_index = spr_ball_dnd;
         _ball.gravity = 0.16;
     }

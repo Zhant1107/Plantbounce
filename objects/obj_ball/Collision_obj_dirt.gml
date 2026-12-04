@@ -26,6 +26,15 @@ if (_overlap_x < _overlap_y) {
 }
 if (other.trash_hp > 0) {
     other.trash_hp = 0;
+    draw_set_color(c_dkgray);
+draw_rectangle(
+    round(x),
+    round(y),
+    round(x) + 4 - 1,
+    round(y) + 4 - 1,
+    false
+);
+draw_set_color(c_white);
     obj_cannon.scores += 10;
     other.state = 1;
     obj_cannon.cleared += 1;
@@ -49,9 +58,18 @@ if (other.trash_hp > 0) {
 
     _plant.image_xscale = 1.0;
 _plant.image_yscale = 1.0;
-
+draw_set_color(c_brown);
+draw_rectangle(
+    round(x),
+    round(y),
+    round(x) + 4 - 1,
+    round(y) + 4 - 1,
+    false
+);
+draw_set_color(c_white);
 _plant.x = other.x;
 _plant.y = other.bbox_top;
 _plant.y += other.bbox_top - _plant.bbox_bottom;
     instance_destroy();
+    
 }

@@ -36,7 +36,9 @@ if (_overlap_x < _overlap_y) {
     }
 }
 if (_hit_peg) {
-    if (variable_instance_exists(other, "hp")) {
+    other.image_xscale = 1.3;
+    other.image_yscale = 1.3;
+if (variable_instance_exists(other, "hp")) {
         other.hp -= 1;
 
         if (other.hp <= 0) {

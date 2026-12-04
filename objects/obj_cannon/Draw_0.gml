@@ -7,17 +7,19 @@ if (!instance_exists(obj_ball)) {
     if (_queue_length > 0) {
         _next_seed = seed_queue[seed_cursor mod _queue_length];
     }
+    var _n = 250;
     var _shot_speed = 4;
     var _gravity = 0.05;
     if(_next_seed == 1){
         _shot_speed = 8;
         _gravity = 0.20;
+        _n = 100;
     }
     
     var _vx = lengthdir_x(_shot_speed, image_angle);
     var _vy = lengthdir_y(_shot_speed, image_angle);
     draw_set_color(c_white);
-    for (var _i = 1; _i <= 120; _i++) {
+    for (var _i = 1; _i <= _n; _i++) {
         var _time = _i * 0.5;
         var _dotx = x + _vx * _time;
         var _doty = y + _vy * _time

@@ -72,24 +72,36 @@ if (total_dirt > 0) {
 game_over = true;
     level_rewarded = true;
 }
-if (game_over && mouse_check_button_pressed(mb_left)) {
-    audio_stop_sound(music_id);
-       if (!instance_exists(obj_screentrns)) {
-    var _fade = instance_create_depth(
-        0, 0, -10000,
-        obj_screentrns
-    );
-
-    _fade.target_room = rm_lv_2; 
-            audio_play_sound(interact_s, 1, false);
-}
+if (ammo <= 0 && !instance_exists(obj_ball) && !level_rewarded) {
+    global.dirt_cleared_count = 0;
+    with (obj_dirt) {
+        if (state >= 1) {
+            global.dirt_cleared_count += 1;
+        }
     }
+    if (total_dirt <= 0) {
+        total_dirt = instance_number(obj_dirt);
+    }
+    if (total_dirt > 0) {
+        cleared_percent = floor(
+            global.dirt_cleared_count * 100 / total_dirt
+        );
+    } else {
+        cleared_percent = 0;
+    }
+    var _money_earned = floor(scores / 10);
+    global.money += _money_earned;
+    game_over = true;
+    level_rewarded = true;
+}
+if (game_over && mouse_check_button_pressed(mb_left)) {
     if (!instance_exists(obj_screentrns)) {
-    var _fade = instance_create_depth(
-        0, 0, -10000,
-        obj_screentrns
-    );
-
-    _fade.target_room = rm_map; 
+        audio_stop_sound(music_id);
+        var _fade = instance_create_depth(
+            0, 0, -10000,
+            obj_screentrns
+        );
+        _fade.target_room = rm_map;
         audio_play_sound(interact_s, 1, false);
+    }
 }

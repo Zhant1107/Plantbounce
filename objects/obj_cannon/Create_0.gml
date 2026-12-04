@@ -21,3 +21,7 @@ audio_sound_gain(music_id, 0.25, 0);
 total_dirt = instance_number(obj_dirt);
 global.dirt_cleared_count = 0;
 cleared_percent = 0;
+stats_ready = false;
+total_dirt = 0;
+cleared_percent = 0;
+global.dirt_cleared_count = 0;

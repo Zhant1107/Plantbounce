@@ -28,12 +28,10 @@ if (other.trash_hp > 0) {
     other.trash_hp = 0;
     obj_cannon.scores += 10;
     other.state = 1;
-    other.image_blend = c_lime;
     obj_cannon.cleared += 1;
 } else if (other.state == 1) {
     obj_cannon.scores += 20;
     other.state = 2;
-    other.image_blend = c_green;
 
     var _plant;
 
@@ -49,6 +47,10 @@ if (other.trash_hp > 0) {
         _plant.sprite_index = spr_plt_dnd;
     }
 
-    _plant.image_xscale = 1.5;
-    _plant.image_yscale = 1.5;
+    _plant.image_xscale = 1.0;
+_plant.image_yscale = 1.0;
+
+_plant.x = other.x;
+_plant.y = other.bbox_top;
+_plant.y += other.bbox_top - _plant.bbox_bottom;
 }

@@ -10,5 +10,9 @@ scores = 0;
 if (!variable_global_exists("money")) {
     global.money = 0;
 }
-
+combo = 0;
+bonus_seeds = 0;
+stats_ready = false;
+total_dirt = 0;
+cleared_percent = 0;
 level_rewarded = false;

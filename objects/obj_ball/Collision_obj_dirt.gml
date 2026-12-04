@@ -25,11 +25,15 @@ if (_overlap_x < _overlap_y) {
     if (vspeed * _ny < 0) {
         vspeed = -vspeed * 0.8;
     }
-
     y += _ny * (_overlap_y + 1);
 }
 if (other.trash_hp > 0) {
-    other.trash_hp = 0;
+    other.trash_hp = 0
+        obj_cannon.combo += 1;
+    if (obj_cannon.combo mod 3 == 0) {
+        obj_cannon.ammo += 1;
+        obj_cannon.bonus_seeds += 1;
+    }
     obj_cannon.scores += 10;
     other.state = 1;
     obj_cannon.cleared += 1;

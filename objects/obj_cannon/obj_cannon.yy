@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_cannon",
-    "path":"sprites/spr_cannon/spr_cannon.yy",
+    "name":"spr_cannon_dnd",
+    "path":"sprites/spr_cannon_dnd/spr_cannon_dnd.yy",
   },
   "spriteMaskId":null,
   "visible":true,

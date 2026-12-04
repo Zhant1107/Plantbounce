@@ -9,7 +9,7 @@
   "channelFormat":0,
   "compression":0,
   "compressionQuality":4,
-  "conversionMode":0,
+  "conversionMode":1,
   "duration":106.13986,
   "exportDir":"",
   "name":"thm_plt_bnc",

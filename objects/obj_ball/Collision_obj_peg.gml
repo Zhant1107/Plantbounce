@@ -44,10 +44,6 @@ if (variable_instance_exists(other, "hp")) {
 
         if (other.hp <= 0) {
             instance_destroy(other);
-        } else {
-            other.image_blend = c_red;
         }
-    } else {
-        other.image_blend = c_aqua;
-    }
+}
 }

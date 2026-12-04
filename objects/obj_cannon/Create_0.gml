@@ -1,3 +1,9 @@
+music_id = noone;
+
+if (!audio_is_playing(thm_plt_bnc)) {
+    music_id = audio_play_sound(thm_plt_bnc, 0, true);
+    audio_sound_gain(music_id, 0.25, 0);
+}
 ammo = 12;
 cleared = 0;
 game_over = false;
@@ -16,8 +22,6 @@ stats_ready = false;
 total_dirt = 0;
 cleared_percent = 0;
 level_rewarded = false;
-music_id = audio_play_sound(thm_plt_bnc, 0, true);
-audio_sound_gain(music_id, 0.25, 0);
 total_dirt = instance_number(obj_dirt);
 global.dirt_cleared_count = 0;
 cleared_percent = 0;

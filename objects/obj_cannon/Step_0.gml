@@ -101,7 +101,11 @@ if (game_over && mouse_check_button_pressed(mb_left)) {
             0, 0, -10000,
             obj_screentrns
         );
-        _fade.target_room = rm_map;
-        audio_play_sound(interact_s, 1, false);
+        _fade.target_room = rm_map;if (variable_instance_exists(id, "music_id")
+    && music_id != noone
+    && audio_is_playing(music_id)) {
+    audio_stop_sound(music_id);
+    music_id = noone;
+}
     }
 }

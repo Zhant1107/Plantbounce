@@ -9,6 +9,10 @@ if (mouse_check_button_pressed(mb_left)) {
         room_goto(rm_lv_2);
     }
     else if (_mx > 30 && _mx < 180 && _my > 30 && _my < 90) {
-        room_goto(rm_title);
+        if (!instance_exists(obj_screentrns)) {
+    var _fade = instance_create_depth( 0, 0, -10000, obj_screentrns );
+    _fade.target_room = rm_map;
+    _fade.fading_out = true;
+}
     }
 }

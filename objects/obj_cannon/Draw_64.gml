@@ -27,7 +27,7 @@ for (var i = 0; i < _slots; i++) {
         var _seed = seed_queue[_seed_index];
 
         var _slot_color = c_lime;
-        var _seed_name = "Basic";
+        var _seed_name = "Dandelion";
 
         if (_seed == 1) {
             _slot_color = make_color_rgb(230, 190, 90);

@@ -38,6 +38,7 @@ if (_overlap_x < _overlap_y) {
 if (_hit_peg) {
     other.image_xscale = 1.3;
     other.image_yscale = 1.3;
+    audio_play_sound(bounce_s, 1, false);
 if (variable_instance_exists(other, "hp")) {
         other.hp -= 1;
 

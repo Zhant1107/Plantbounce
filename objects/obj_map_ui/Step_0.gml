@@ -10,6 +10,7 @@ if (mouse_check_button_pressed(mb_left)) {
     );
 
     _fade.target_room = rm_lv_1; 
+            audio_play_sound(interact_s, 1, false);
 }
     }
     else if (_mx > 480 && _mx < 886 && _my > 400 && _my < 460) {
@@ -20,6 +21,7 @@ if (mouse_check_button_pressed(mb_left)) {
     );
 
     _fade.target_room = rm_lv_2; 
+            audio_play_sound(interact_s, 1, false);
 }
     }
     if (!instance_exists(obj_screentrns)) {
@@ -29,5 +31,6 @@ if (mouse_check_button_pressed(mb_left)) {
     );
 
     _fade.target_room = rm_title; 
+        audio_play_sound(interact_s, 1, false);
 }
 }

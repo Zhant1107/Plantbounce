@@ -30,9 +30,11 @@ if (_overlap_x < _overlap_y) {
 if (other.trash_hp > 0) {
     other.trash_hp = 0
         obj_cannon.combo += 1;
+    audio_play_sound(break_s, 1, false);
     if (obj_cannon.combo mod 3 == 0) {
         obj_cannon.ammo += 1;
         obj_cannon.bonus_seeds += 1;
+            audio_play_sound(bonus_s, 1, false);
     }
     obj_cannon.scores += 10;
     other.state = 1;
@@ -77,15 +79,17 @@ else if (other.state == 1) {
     }
     _plant.image_xscale = 1.0;
     _plant.image_yscale = 1.0;
-    _plant.x = other.x;
+    _plant.x = other.x + 10;
     _plant.y = other.bbox_top;
     _plant.y += other.bbox_top - _plant.bbox_bottom;
+    audio_play_sound(plant_s, 1, false);
     for (var i = 0; i < 18; i++) {
         var _pixel = instance_create_layer(
             random_range(other.bbox_left, other.bbox_right),
             other.bbox_top,
             "Instances",
             obj_pop_particle
+            
         );
         _pixel.pixel_color = choose(
             make_color_rgb(125, 83, 48),

@@ -53,4 +53,5 @@ _plant.image_yscale = 1.0;
 _plant.x = other.x;
 _plant.y = other.bbox_top;
 _plant.y += other.bbox_top - _plant.bbox_bottom;
+    instance_destroy();
 }

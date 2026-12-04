@@ -46,6 +46,7 @@
     {"id":{"name":"spr_plt_dnd","path":"sprites/spr_plt_dnd/spr_plt_dnd.yy",},},
     {"id":{"name":"spr_plt_nut","path":"sprites/spr_plt_nut/spr_plt_nut.yy",},},
     {"id":{"name":"spr_trsh","path":"sprites/spr_trsh/spr_trsh.yy",},},
+    {"id":{"name":"Sprite11","path":"sprites/Sprite11/Sprite11.yy",},},
     {"id":{"name":"Sprite4","path":"sprites/Sprite4/Sprite4.yy",},},
     {"id":{"name":"spt_dirt","path":"sprites/spt_dirt/spt_dirt.yy",},},
     {"id":{"name":"TileSet1","path":"tilesets/TileSet1/TileSet1.yy",},},
